@@ -22,7 +22,7 @@ aruco:
 keypoint_model:
   enabled: true
   path: /root/ros2_ws/src/pde3802_pose/models/best_ncnn_model
-  imgsz: 416                         # same as the NCNN export (trained at 416px)
+  imgsz: 320                         # same as the NCNN export (trained at 416px)
   conf: 0.5                          # object confidence threshold
   kpt_conf: 0.5                      # keypoint confidence threshold
   max_reproj_px: 12.0                # reject poses with a larger re-projection error
