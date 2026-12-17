@@ -2,32 +2,39 @@
 
 Class name (Roboflow and TF frame): `glasses_case`
 
+> **Status: final (2026-12-14).** This front-seam layout replaces our first two designs
+> (see "History" below). The point order matches the Roboflow skeleton.
+
 ## Object frame
-- Origin: the left end apex of the seam (the line where the two halves meet), on the centre line of the case.
-- Orientation: put the case lid up with the hinge on the far (back) side, and look at it from the front.
-- x: to the right, along the length. y: from the front seam (y = 0) toward the hinge side (y = 0.060). z: up from the seam plane. (x × y = z, right-handed.)
-- All six points lie on the seam, so z = 0. The lid goes 1.9 cm above the seam but that is ignored.
+- View: the case lid up, seen from the **front** (the side with the seam slit), held in the hand and tilted.
+- Origin: k0, the left tip of the seam.
+- x: to the right, along the seam. y: down, from the seam to the bottom edge. z = x × y (into the case).
+- All six points are on the front face, so z = 0.
 
 ## Keypoints (click in this order, every image)
 
 | Keypoint | Description (what a labeller clicks) | x (m) | y (m) | z (m) |
 |---|---|---|---|---|
-| k0 | Left end apex of the seam: the leftmost point where the two halves meet, on the centre line of the case | 0.000 | 0.030 | 0.000 |
-| k1 | Right end apex of the seam: the rightmost point where the two halves meet, on the centre line | 0.158 | 0.030 | 0.000 |
-| k2 | Front seam, right end of the straight part, where the straight edge starts to curve into the right end | 0.142 | 0.000 | 0.000 |
-| k3 | Front seam, left end of the straight part, where the straight edge starts to curve into the left end | 0.022 | 0.000 | 0.000 |
-| k4 | Left tip of the silver metal hinge spine (back side) | 0.045 | 0.060 | 0.000 |
-| k5 | Right tip of the silver metal hinge spine (back side) | 0.120 | 0.060 | 0.000 |
+| k0 | Left tip of the seam | 0.000 | 0.000 | 0.000 |
+| k1 | Left end of the slit in the seam | 0.035 | 0.000 | 0.000 |
+| k2 | Right end of the slit in the seam | 0.105 | 0.000 | 0.000 |
+| k3 | Right tip of the seam | 0.158 | 0.000 | 0.000 |
+| k4 | Bottom edge, straight below k1 | 0.035 | 0.016 | 0.000 |
+| k5 | Bottom edge, straight below k2 | 0.105 | 0.016 | 0.000 |
 
-Corner rule: the case has no sharp corners, so always click on the seam line itself, not on the lid. "Left/right" is as seen from the front with the hinge at the back.
+Hidden points (for example under a finger) are marked as not visible, never guessed.
 
 ## Raw measurements (cm)
-- Length L = 15.8, width W = 6.0, height H = 3.8 (seam is at half height, 1.9).
-- Straight part of the front seam = 12.0 (from 2.2 to 14.2 cm from the left end).
-- Hinge spine tips: 4.5 cm and 12.0 cm from the left end, on the back edge.
+- Length L = 15.8, width W = 6.0, height H = 3.8.
+- Slit ends: 3.5 and 10.5 from the left tip.
+- Seam to bottom edge: 1.6.
 
 ## Notes
-- Show the case lid up, with the camera at least 45 deg above the table. Lower than that, the lid hides the back seam.
-- k4 and k5 (hinge tips) are only visible from the hinge side. From the front or from above, mark them as not visible.
-- All points are coplanar (same seam plane), so PnP can flip when the case is seen face-on and hence it will be kept tilted in the demo.
-- The two ends look the same and the hexagon pattern repeats, so left and right are only told apart by where the hinge is. Do not use Flip augmentation.
+- k4 and k5 are below the seam so the six points are not all on one line. With all points on one line (our first relabel), the rotation around that line cannot be found.
+- The points are coplanar, so the pose can flip when seen head-on. Keep the case tilted 20-40 deg in the demo.
+- Left and right are told apart only by the slit position, so do not use Flip augmentation.
+- Mean re-projection error in testing: 10.1 px (accepted; limit 12 px).
+
+## History
+1. Hinge-side layout (seam apexes, back seam ends, hinge tips). Dropped: the hinge view was hard to label and nearly symmetric.
+2. Front-seam relabel with k0..k3 in a different order than the table, so solvePnP got the points mixed up. Fixed by reordering the table to match the labels (no retraining needed).
