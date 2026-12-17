@@ -27,7 +27,7 @@ camera 640x480 ──> object_pose_node ──┬─ ArUco (DICT_4X4_50) ─> so
 | Member | Student ID | GitHub | Contribution |
 | ------ | ---------- | ------ | ------------ |
 | Anastasia Bholee | M01015673 | `anastasiabholee` | Glasses case and stapler keypoints and measurements, `objects.yaml`, Roboflow labelling, repository structure and README skeleton, presentation slides |
-| Kay Angelo Bugingo | M00971312 | `redre` | / | `zebkay` | Camera calibration (RMS 0.465 px), TV remote keypoints, Pi camera and image capture, Roboflow labelling, YOLO model traing and deployment, ROS 2 package and demo, repository structure and README, presentation slides |
+| Kay Angelo Bugingo | M00971312 | `redre`  / `zebkay` | Camera calibration (RMS 0.465 px), TV remote keypoints, Pi camera and image capture, Roboflow labelling, YOLO model training and deployment, ROS 2 package and demo, repository structure and README, presentation slides |
 
 The commit history shows who did what.
 
