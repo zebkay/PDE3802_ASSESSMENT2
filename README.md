@@ -133,7 +133,7 @@ ros2 run tf2_tools view_frames                                  # PDF of the TF 
 - Cover an object and its frame stops updating and fades after about 2 s.
 - The node runs at about 3 Hz on the Pi with RViz open (about 5 Hz without RViz).
 
-![RViz during the demo](docs/figures/rviz_demo.png)
+![RViz during the demo](docs/rviz_demo.png)
 
 ## 10. Results
 
